@@ -2,7 +2,7 @@ Para la primera aplicación es conveniente comenzar con la implementación de We
 
 Para ello se siguen las instrucciones del archivo [README.md](https://github.com/salojc2006/WebosApp/blob/master/README.md), y al finalizar se procede a crear la primer aplicación.
 
-dentro de la carpeta WebosApp/private/lib/MyProject crear la carpeta `src` para crear el archivo App.php con el siguiente contenido:
+Dentro de la carpeta WebosApp/private/lib/MyProject se crea la carpeta `src` para alojar el archivo App.php con el siguiente contenido:
 
 ```php
 <php
@@ -50,4 +50,4 @@ Así como está la implementación, el usuario y clave son `root`.
 Se ha creado la primer aplicación que muestra una ventana de mensaje.
 Normalmente una aplicación de escritorio muestra una ventana en pantalla completa, con una barra de menús, paneles en el interior de la misma, etc.
 
-Para que al finalizar el tutorial
+En el próximo apartado se trata la definición de ventanas, y las llamadas a las mismas.
