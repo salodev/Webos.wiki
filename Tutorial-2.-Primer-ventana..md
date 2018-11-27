@@ -28,4 +28,37 @@ y para inicalizarla, se modifica la aplicación del tutorial anterior reemplazan
     }
 ```
 
-El método openWindow como indica su nombre permite abrir una ventana especificando una clase, y como segundo parámetro opcional, un array asociativo que lo recibirá el método initialize de la clase que define deicha ventana.
+El método openWindow como indica su nombre permite abrir una ventana especificando una clase, y como segundo parámetro opcional, un array asociativo que lo recibirá el método `initialize` de la clase que define dicha ventana.
+
+Si se piensa en una aplicación de escritorio, la ventana principal debería contar con una barra de menús.
+En el siguiemte paso se agregarán todos los elementos necesarios.
+Al igual que encualquier otro tipo de ventana, se agrega código en el método initalize para crear los objetos necesarios.
+
+```php
+<?php
+
+namespace MyProject\Windows;
+
+use Webos\Visual\Windows\Application as ApplicationWindow;
+
+class Main extends ApplicationWindow {
+    public function initialize(array $params = []) {
+        $menuBar = $this->createMenuBar();            // Se crea la barra de menú
+        $mButton = $menuBar->createButton('Inicio');  // Se crea el menú Inicio
+        $mButton->createItem('Itiem 1');              // Dentro del menú se agrega el item 1
+        $mButton->createItem('Itiem 2');              // item 2
+        $mButton->createItem('Itiem 3');              // item 3
+        $mButton->createSeparator();                  // un separador
+        // y como ejemplo de interacción, se agrega una acción para el evento click.
+        $mButton->createItem('Cerrar')->onClick(function() {
+            $this->getApplication()->close();
+        });
+        
+        Se puede mostrar un mensaje de bienvenida
+        $this->messageWindow('Bienvendio a mi primer sistema con WebOS');
+    }
+}
+```
+
+Se guardan los cambios, y para que éstos se vean reflejados, es necesario borrar el espacio de trabajo.
+Se encontrará en /private/workspaces/root. Al borrar el archivo se comenzará nuevamente.
