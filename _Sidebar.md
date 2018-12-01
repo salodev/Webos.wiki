@@ -3,7 +3,7 @@
 * [Primer ventana.](https://github.com/salojc2006/Webos/wiki/Tutorial-2.-Primer-ventana.)
 
 Documentación
-* Trabajar con Ventanas
+* [Trabajar con ventanas](https://github.com/salojc2006/Webos/wiki/Trabajar-con-Ventanas)
 * Controles
 * Manejo de Eventos
 * Creacion de nuevos Objetos
