@@ -29,5 +29,28 @@ class MiLista extends Webos\Visual\Window {
 }
 ```
 
-Ahora falta abrir la ventana,
+Ahora falta abrir la ventana, para ello lo hacemos desde el método main() de nuestra aplicación.
+```php
+    public function main() {
+        $this->openWindow(MiLista::class);
+    }
+```
+ó desde el evento click de un botón
+```php
+    // ...
+    public function initialize(array $params = []) {
+        $this->createButton('Mostrar Lista')->click(function() {
+            $this->openWindow(MiLista::class);
+        });
+    }
+    // ...
+```
 
+## 2. Interactuar con sus eventos
+Supongamos que deseamos conocer que el usuario ha cerrado la ventana y realizar alguna acción.
+Para ello al abrir la ventana agregamos una función suscriptora del evento close, de la siguiente forma:
+```php
+    $this->openWindow(MiLista::class)->onClose(function($source) {
+        $this->messageWindow('Cerraste la ventana ' . $source->title);
+    });
+```
