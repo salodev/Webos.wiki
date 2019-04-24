@@ -14,7 +14,7 @@ Se puede interactuar con ellas mediante eventos que lanzan y a los que se pueden
 Se creará una nueva clase y se especializa el método initialize() de la siguiente manera:
 
 ```php
-class MiLista extends Webos\Window {
+class MiLista extends Webos\Visual\Window {
     public function initialize(array $paramters = []) {
         $this->list = $this->createDataTable();
         $this->list->addColumn('id');
