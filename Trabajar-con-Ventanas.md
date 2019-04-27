@@ -61,3 +61,28 @@ Desde el lado de la ventana se pueden lanzar eventos
     $this->triggerEvent('optionPicked', ['id' => 'one']);
 ```
 Para más información sobre la interacción con eventos, véase el apartado de eventos.
+
+## 3. Pasaje de parámetros
+Este método no es bidireccional como con eventos.
+El que invoca la ventana puede pasar parámetros en formato de array, que los recibirá el método initialize
+
+```php
+    // El que abre la ventana
+    $this->openWindow(MiVentana::class, [ 'id' => 'uno' ]);
+
+    // y en la clase MiVentana
+    public function initialize(array $params = []) {
+        if (empty($params['id'])) {
+            throw new \Exception('Falta parámetro requerido: id');
+        }
+        $this->title = 'Editando: ' . $params['id'];
+    }
+```
+En el ejemplo expuesto quien abre la ventana pasa la clave 'id', y el inicializador valida que la clave esté presente, además de utilizarla para completar el título.
+Dicha validación puede realizarse especializando el método getRequiredParams() en la clase de la venatna:
+
+```php
+    public function getRequiredParams(): array {
+        return ['id'];
+    } 
+```
