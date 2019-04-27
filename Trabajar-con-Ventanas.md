@@ -54,3 +54,10 @@ Para ello al abrir la ventana agregamos una función suscriptora del evento clos
         $this->messageWindow('Cerraste la ventana ' . $source->title);
     });
 ```
+
+Desde el lado de la ventana se pueden lanzar eventos
+
+```php
+    $this->triggerEvent('optionPicked', ['id' => 'one']);
+```
+Para más información sobre la interacción con eventos, véase el apartado de eventos.
